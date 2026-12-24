@@ -182,13 +182,13 @@ p, li { text-wrap: pretty; }
 .grupo-faz { display: grid; gap: .3rem; margin-top: 1rem; padding: .85rem 1rem; background: var(--pessego); font-weight: 700; }
 .grupo-faz li { display: flex; align-items: center; gap: .6rem; line-height: 1.35; }
 .grupo-faz svg { width: 1.3rem; height: 1.3rem; flex: none; color: var(--agua-funda); }
-.grupo-faz .nao { font-weight: 500; color: var(--vinho-apoio); }
-.grupo-faz .nao svg { color: inherit; }
+.grupo-faz .consulta { font-weight: 500; }
+.grupo-faz .consulta svg { color: inherit; }
 .convenios strong { display: block; font: 700 1.6rem/1.15 var(--titulo); letter-spacing: -.012em; }
 .convenios tbody th { text-align: left; font-weight: 500; }
 .convenios tbody th span { color: var(--vinho-apoio); font-size: 1rem; }
 .convenios td svg { color: var(--agua-funda); }
-.convenios td.nao svg { color: var(--vinho-apoio); }
+.convenios td.consulta { font-size: 1rem; line-height: 1.25; }
 
 /* ── vale a pena: uma folha dobrada em dois ── */
 .vale { padding-top: 0; }

@@ -58,8 +58,8 @@
   if (!ficha || !parcela || !onde || !recado || !texto || !extraTela || !resto || !fala) return;
 
   var lugares = { pref: 'da Prefeitura de São Paulo', iprem: 'do IPREM', pmesp: 'da PMESP', estado: 'do Governo do Estado de São Paulo', spprev: 'da SPPREV' };
-  // Governo do Estado e SPPREV não têm portabilidade: a mensagem deles não fala em portabilidade
-  var semPortabilidade = { estado: true, spprev: true };
+  // Governo do Estado e SPPREV: portabilidade sob consulta, então a mensagem deles fala só em simular o consignado
+  var portSobConsulta = { estado: true, spprev: true };
   var botoes = [
     { id: 'cta-hero', sem: 'Olá! Vi o site e quero simular o meu consignado.' },
     { id: 'cta-final', sem: 'Olá! Vi o site e quero saber quanto sobra pra mim.' },
@@ -80,7 +80,7 @@
     if (/\d/.test(valor)) extra += (extra ? ' e pago' : ' Pago') + ' R$ ' + valor + ' de parcela';
     if (extra) extra += '.';
     botoes.forEach(function (b, i) {
-      var abre = b.sem && semPortabilidade[onde.value] ? b.sem : b.com;
+      var abre = b.sem && portSobConsulta[onde.value] ? b.sem : b.com;
       abre = abre.replace(/^Olá!/, '');
       b.a.href = b.destino + '?text=' + encodeURIComponent('Olá!' + extra + abre);
       if (i === 0) resto.textContent = abre;
