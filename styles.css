@@ -4,7 +4,7 @@
      vinho    #650F35  letra e segunda superfície
      água     #0FA296  só forma: o risco à mão, o ponto da marca. Nunca letra (2,2:1 no pêssego)
      água funda #0A7067  só os botões do WhatsApp (branco 6,0:1)
-   Impresso (folha, blocos, fotos) tem canto vivo; o que se toca (ficha, campos, botões) tem canto redondo.
+   Canto vivo em tudo: folha, blocos, fotos, ficha, campos e botões.
    Corpo de 18px e alvo de toque de 48px para cima. */
 
 @font-face { font-family: "Titulo"; src: url("fontes/EBGaramond-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
@@ -68,23 +68,22 @@ p, li { text-wrap: pretty; }
 }
 
 /* ── topo ── */
-.topo { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.1rem; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: .85rem; }
 .marca { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.01em; }
 .marca-ponto { color: var(--agua); }
 .topo-nav { display: none; gap: .5rem; }
-.topo-nav a { padding: .65rem .8rem; border-radius: 10px; text-decoration: none; font-size: 1.05rem; transition: background-color .18s ease; }
+.topo-nav a { padding: .65rem .8rem; text-decoration: none; font-size: 1.05rem; transition: background-color .18s ease; }
 .topo-nav a:hover { background: rgb(101 15 53 / .09); }
 
 /* ── abertura ── */
-.abertura { display: grid; padding-top: 1rem; }
-.abertura-texto { padding-bottom: 2.75rem; }
-.abertura .apoio { margin-top: 1.1rem; max-width: 34rem; color: var(--vinho-apoio); }
+.abertura { display: grid; padding-top: .35rem; }
+.abertura-texto { padding-bottom: 1.15rem; }
+.abertura .apoio { margin-top: .85rem; line-height: 1.48; max-width: 34rem; color: var(--vinho-apoio); }
 
 .ficha {
-  margin-top: 1.4rem;
+  margin-top: 1.1rem;
   padding: .9rem;
   max-width: 34rem;
-  border-radius: 20px;                           /* raio de dentro = 20 menos a folga de 14,4 */
   background: var(--alto);
   border: 1px solid var(--fio);
   box-shadow: 0 14px 34px -18px rgb(101 15 53 / .42);
@@ -101,7 +100,6 @@ p, li { text-wrap: pretty; }
   min-height: 3.25rem;
   padding-inline: .65rem;
   border: 1.5px solid var(--fio-forte);
-  border-radius: 10px;
   background: #fff;
   font-weight: 700;
   transition: border-color .18s ease, box-shadow .18s ease;
@@ -113,7 +111,7 @@ p, li { text-wrap: pretty; }
 .campo-caixa input::placeholder { color: #8A5266; opacity: 1; font-weight: 500; }
 .campo-caixa :focus { outline: none; }          /* o foco é a moldura inteira, logo acima */
 .campo-escolha { padding-inline: 0; }
-.campo-escolha select { appearance: none; height: 3.1rem; padding: 0 1.75rem 0 .65rem; border-radius: 9px; cursor: pointer; text-overflow: ellipsis; }
+.campo-escolha select { appearance: none; height: 3.1rem; padding: 0 1.75rem 0 .65rem; border-radius: 0; cursor: pointer; text-overflow: ellipsis; }
 .campo-escolha select option { font-weight: 500; }
 .campo-escolha svg { position: absolute; right: .45rem; width: 1.15rem; height: 1.15rem; pointer-events: none; }
 
@@ -122,7 +120,7 @@ p, li { text-wrap: pretty; }
 .recado.aberto { grid-template-rows: 1fr; }
 .recado-dentro { min-height: 0; overflow: hidden; }
 .recado-rotulo { padding: .85rem .15rem .3rem; font-size: 1rem; line-height: 1.3; color: var(--vinho-apoio); }
-.recado-texto { padding: .7rem .85rem; border-radius: 10px 10px 3px 10px; background: var(--agua-clara); font-size: 1.0625rem; line-height: 1.45; }
+.recado-texto { padding: .7rem .85rem; background: var(--agua-clara); font-size: 1.0625rem; line-height: 1.45; }
 .recado-texto mark { background: none; color: inherit; font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) {
   .recado-texto mark.novo { animation: chegou .5s var(--solta); }
@@ -137,7 +135,6 @@ p, li { text-wrap: pretty; }
   gap: .6rem;
   min-height: 3.6rem;
   padding: .75rem .9rem;
-  border-radius: 12px;
   background: var(--agua-funda);
   color: #fff;
   font-weight: 700;
@@ -150,8 +147,8 @@ p, li { text-wrap: pretty; }
 .btn-zap svg { flex: none; width: 1.5rem; height: 1.5rem; }
 .btn-zap:hover { background: var(--agua-funda-2); }
 .btn-zap:active { scale: .98; }
-.ficha .btn-zap { margin-top: .75rem; border-radius: 10px; }
-.micro { margin-top: .8rem; font-size: 1rem; color: var(--vinho-apoio); }
+.ficha .btn-zap { margin-top: .75rem; }
+.micro { margin-top: .7rem; font-size: clamp(.9375rem, 4.11vw, 1rem); color: var(--vinho-apoio); }
 
 /* ── a folha na mão: as medidas do texto acompanham a foto (cqw).
       A medida em min(vw, rem) antes de cada uma é a reserva para aparelho antigo, que não conhece cqw ── */
@@ -176,17 +173,22 @@ p, li { text-wrap: pretty; }
 .fecho { margin-top: 1.75rem; max-width: 38rem; font-size: 1.1875rem; }
 
 /* ── convênios ── */
-.convenios { display: block; margin-top: 1.75rem; }
-.convenios tbody, .convenios tr { display: block; }
-.convenios thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.convenios tbody tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.1rem, 1fr)); gap: .4rem .5rem; padding: 1.05rem 0; border-top: 1px solid var(--fio-forte); }
-.convenios tbody tr:last-child { border-bottom: 1px solid var(--fio-forte); }
-.convenios tbody th { grid-column: 1 / -1; padding: 0 0 .55rem; text-align: left; font-weight: 500; }
-.convenios tbody th strong { display: block; font: 700 1.6rem/1.15 var(--titulo); letter-spacing: -.012em; }
+.convenios { display: none; }
+.grupos { display: grid; gap: 1.9rem; margin-top: 1.75rem; }
+.grupo { padding-top: 1.1rem; border-top: 1px solid var(--fio-forte); }
+.grupo-orgaos { display: grid; gap: .65rem; }
+.grupo-orgaos strong { display: block; font: 700 1.6rem/1.15 var(--titulo); letter-spacing: -.012em; }
+.grupo-orgaos span { color: var(--vinho-apoio); font-size: 1rem; line-height: 1.35; }
+.grupo-faz { display: grid; gap: .3rem; margin-top: 1rem; padding: .85rem 1rem; background: var(--pessego); font-weight: 700; }
+.grupo-faz li { display: flex; align-items: center; gap: .6rem; line-height: 1.35; }
+.grupo-faz svg { width: 1.3rem; height: 1.3rem; flex: none; color: var(--agua-funda); }
+.grupo-faz .nao { font-weight: 500; color: var(--vinho-apoio); }
+.grupo-faz .nao svg { color: inherit; }
+.convenios strong { display: block; font: 700 1.6rem/1.15 var(--titulo); letter-spacing: -.012em; }
+.convenios tbody th { text-align: left; font-weight: 500; }
 .convenios tbody th span { color: var(--vinho-apoio); font-size: 1rem; }
-.convenios td { display: grid; gap: .1rem; align-content: start; padding: 0; font-size: 1rem; line-height: 1.25; }
-.convenios td svg { width: 1.2rem; height: 1.2rem; flex: none; color: var(--agua-funda); }
-.convenios td.nao, .convenios td.nao svg { color: var(--vinho-apoio); }
+.convenios td svg { color: var(--agua-funda); }
+.convenios td.nao svg { color: var(--vinho-apoio); }
 
 /* ── vale a pena: uma folha dobrada em dois ── */
 .vale { padding-top: 0; }
@@ -268,14 +270,11 @@ p, li { text-wrap: pretty; }
   .golpe { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: center; }
   .golpe p { padding: 1.5rem 2rem 1.5rem .5rem; }
 
-  .convenios { display: table; width: 100%; border-collapse: collapse; }
-  .convenios thead { position: static; display: table-header-group; width: auto; height: auto; clip-path: none; }
-  .convenios tbody { display: table-row-group; }
-  .convenios tr, .convenios tbody tr { display: table-row; border: 0; }
+  .grupos { display: none; }
+  .convenios { display: table; width: 100%; margin-top: 1.75rem; border-collapse: collapse; }
   .convenios thead th { padding: 0 0 .8rem; font-size: 1.0625rem; font-weight: 700; text-align: center; }
   .convenios tbody th { padding: 1.05rem .4rem 1.05rem 0; }
-  .convenios tbody th, .convenios td { display: table-cell; border-top: 1px solid var(--fio-forte); vertical-align: middle; }
-  .convenios tbody tr:last-child { border: 0; }
+  .convenios tbody th, .convenios td { padding-block: 1.05rem; border-top: 1px solid var(--fio-forte); vertical-align: middle; }
   .convenios tbody tr:last-child > * { border-bottom: 1px solid var(--fio-forte); }
   .convenios thead th { line-height: 1.25; vertical-align: bottom; text-wrap: balance; }
   .convenios thead th:last-child { width: 19.5%; }
@@ -286,7 +285,7 @@ p, li { text-wrap: pretty; }
 
 /* ── tablet em pé: a folha já fica ao lado ── */
 @media (min-width: 760px) {
-  .abertura { grid-template-columns: minmax(0, 1fr) minmax(0, 47%); column-gap: 1.75rem; align-items: center; padding-bottom: 3rem; }
+  .abertura { grid-template-columns: minmax(0, 1fr) minmax(0, 47%); column-gap: 1.75rem; align-items: start; padding-bottom: 3rem; }
   .abertura-texto { padding-bottom: 0; }
   h1 { font-size: clamp(2.3rem, 5.05vw, 4.75rem); }
 }
@@ -296,8 +295,13 @@ p, li { text-wrap: pretty; }
   .topo { padding-block: 1.35rem; }
   .topo-nav { display: flex; margin-right: -.8rem; }
 
-  .abertura { grid-template-columns: minmax(0, 1fr) minmax(0, 30.5rem); column-gap: clamp(2.5rem, 5vw, 4.5rem); align-items: center; padding-top: .25rem; padding-bottom: 4.5rem; }
+  .abertura { grid-template-columns: minmax(0, 1fr) minmax(0, 30.5rem); column-gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start; padding-top: .25rem; padding-bottom: 4.5rem; }
   h1 { font-size: clamp(3.3rem, 5.15vw, 4.1rem); }   /* teto que mantém a frase em 4 linhas e o botão na primeira tela do notebook */
+
+  /* os dois quadros terminam juntos: o de três itens é mais estreito e distribui o respiro */
+  .lados { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); }
+  .lado { display: flex; flex-direction: column; }
+  .lado ul { flex: 1; align-content: space-between; }
 
   .atendo { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); column-gap: 4.5rem; }
   .atendo .convenios { margin-top: .4rem; }
@@ -331,7 +335,7 @@ p, li { text-wrap: pretty; }
 /* ── notebook de tela baixa: o botão do WhatsApp continua na primeira tela ── */
 @media (min-width: 1000px) and (max-height: 740px) {
   .topo { padding-block: .8rem; }
-  .abertura { align-items: start; padding-top: 0; }
+  .abertura { padding-top: 0; }
   .abertura .apoio { margin-top: .9rem; }
   .ficha { margin-top: 1rem; }
   h1 { font-size: clamp(2.9rem, 4.6vw, 3.6rem); }
