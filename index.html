@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Victor.Consignado — Portabilidade de consignado para servidor público de SP</title>
-  <meta name="description" content="Portabilidade de empréstimo consignado para servidor público de São Paulo: o juro cai, a parcela na folha não muda — e a diferença volta pra você, direto na conta.">
-  <meta property="og:title" content="Victor.Consignado — juros menores, mesma parcela na folha">
+  <title>Victor.Consignado | Portabilidade de consignado para servidor público de SP</title>
+  <meta name="description" content="Portabilidade de empréstimo consignado para servidor público de São Paulo: o juro cai, a parcela na folha não muda, e a diferença volta pra você, direto na conta.">
+  <meta property="og:title" content="Victor.Consignado: juros menores, mesma parcela na folha">
   <meta property="og:description" content="Portabilidade de consignado para servidor público de SP. Simulação gratuita com sua margem real, direto no WhatsApp.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://victor-consignado.com.br/">
@@ -15,130 +15,286 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%232B4C8C'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Georgia,serif' font-weight='bold' fill='%23F6F6F1' text-anchor='middle'%3EV.%3C/text%3E%3C/svg%3E">
+  <!-- o número escrito é do WhatsApp: sem isto o iPhone o transforma em ligação -->
+  <meta name="format-detection" content="telephone=no">
+  <link rel="canonical" href="https://victor-consignado.com.br/">
+  <meta name="theme-color" content="#FFD0AE">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23650F35'/%3E%3Ctext x='50' y='66' font-size='58' font-family='Georgia,serif' font-weight='bold' fill='%23FFD0AE' text-anchor='middle'%3EV%3C/text%3E%3Cpath d='M22 78c18-4 38-5 58-3' stroke='%230FA296' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preload" href="fontes/EBGaramond-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="pagina">
+<!-- desenhos usados mais de uma vez -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M12 3a8.5 8.5 0 1 0 3.9 16.1L20.5 20l-1-4.5A8.5 8.5 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.4" cy="11.5" r="1.2" fill="currentColor"/><circle cx="12" cy="11.5" r="1.2" fill="currentColor"/><circle cx="15.6" cy="11.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-sim" viewBox="0 0 24 24"><path d="M4.5 12.8l4.9 4.9L19.8 6.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-nao" viewBox="0 0 24 24"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
 
-<header class="topo">
+<header class="topo caixa">
   <span class="marca">Victor<span class="marca-ponto">.</span>Consignado</span>
+  <nav class="topo-nav" aria-label="Nesta página">
+    <a href="#vale-a-pena">Vale a pena?</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
 </header>
 
-<!-- ── 1 · HERO ─────────────────────────────────────────── -->
-<section class="hero">
-  <h1>Seus juros podem ser <em>menores</em>.<br>Sua parcela, exatamente <em>a mesma</em>.</h1>
-  <p class="hero-sub">Portabilidade de empréstimo consignado para servidor público de São&nbsp;Paulo: o juro cai, a parcela que já sai na sua folha não muda — e a diferença volta pra você, direto na conta.</p>
-  <!-- marcador de origem: cada CTA tem mensagem própria — "vi o site"/"vim pelo site" = lead do site,
-       e a variação diz QUAL botão converteu (hero × final × flutuante) sem analytics nenhum -->
-  <a class="btn-zap" id="cta-hero" href="https://wa.me/5511966309389?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20simular%20a%20portabilidade%20do%20meu%20consignado." target="_blank" rel="noopener">
-    <svg class="icone-zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8.5 8.5 0 1 0 3.9 16.1L20.5 20l-1-4.5A8.5 8.5 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.4" cy="11.5" r="1.15" fill="currentColor"/><circle cx="12" cy="11.5" r="1.15" fill="currentColor"/><circle cx="15.6" cy="11.5" r="1.15" fill="currentColor"/></svg>
-    Simular no WhatsApp
-  </a>
-  <p class="micro">Atendimento pessoal, direto com o Victor.</p>
+<main>
 
-  <figure class="exemplo">
-    <span class="carimbo" aria-hidden="true">Mesma parcela</span>
-    <figcaption class="exemplo-titulo">Exemplo real de simulação — valores arredondados</figcaption>
-    <ul class="razao">
-      <li>
-        <span class="verbete">Parcela na folha<small>não muda com a portabilidade</small></span>
-        <span class="leader"></span>
-        <span class="valor">R$ 350</span>
-      </li>
-      <li>
-        <span class="verbete">Juros hoje<small>banco atual</small></span>
-        <span class="leader"></span>
-        <span class="valor sai">2,49% a.m.</span>
-      </li>
-      <li>
-        <span class="verbete">Juros na portabilidade<small>mesma parcela, 120 meses</small></span>
-        <span class="leader"></span>
-        <span class="valor entra">1,69% a.m.</span>
-      </li>
-      <li class="linha-total">
-        <span class="verbete"><strong>Volta pra você, na conta</strong></span>
-        <span class="leader"></span>
-        <span class="valor troco">~ R$ 4.100</span>
-      </li>
-    </ul>
-    <p class="exemplo-nota">Valores aproximados — o número exato sai da consulta da sua margem.</p>
+<!-- 1 · abertura: a frase, a mensagem pronta e a folha na mão -->
+<section class="abertura caixa">
+  <div class="abertura-texto">
+    <h1><span>Seus juros podem ser menores.</span> <span>Sua parcela, exatamente a&nbsp;mesma.</span></h1>
+    <p class="apoio">Portabilidade de consignado para servidor público de São&nbsp;Paulo: o juro cai, a parcela que já sai na sua folha não muda, e a diferença volta pra você, direto na conta.</p>
+
+    <!-- tudo opcional. O que a pessoa preencher entra na mensagem do WhatsApp; a página não calcula número nenhum.
+         marcador de origem: cada botão tem mensagem própria ("vi o site" = topo, "quanto sobra" = final, "vim pelo site" = flutuante) -->
+    <div class="ficha" id="ficha" role="group" aria-labelledby="ficha-titulo">
+      <p class="ficha-titulo" id="ficha-titulo">Se quiser, já me adianta:</p>
+      <div class="ficha-campos">
+        <div class="campo">
+          <label for="parcela">Parcela hoje</label>
+          <span class="campo-caixa"><span aria-hidden="true">R$</span><input id="parcela" type="text" inputmode="decimal" autocomplete="off" maxlength="9" placeholder="350"></span>
+        </div>
+        <div class="campo">
+          <label for="onde">Seu órgão</label>
+          <span class="campo-caixa campo-escolha">
+            <select id="onde">
+              <option value="">Escolher</option>
+              <option value="pref">Prefeitura</option>
+              <option value="iprem">IPREM</option>
+              <option value="pmesp">PMESP</option>
+              <option value="estado">Estado de SP</option>
+              <option value="spprev">SPPREV</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </div>
+      <div class="recado" id="recado">
+        <div class="recado-dentro">
+          <p class="recado-rotulo">Sua mensagem vai assim</p>
+          <p class="recado-texto" id="recado-texto"><span>Olá!</span><mark id="recado-extra"></mark><span id="recado-resto"> Vi o site e quero simular a portabilidade do meu consignado.</span></p>
+        </div>
+      </div>
+      <p class="so-leitor" role="status" id="recado-fala"></p>
+      <a class="btn-zap" id="cta-hero" href="https://wa.me/5511966309389?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20simular%20a%20portabilidade%20do%20meu%20consignado." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-zap"/></svg>
+        Simular no WhatsApp
+      </a>
+    </div>
+    <p class="micro">Atendimento pessoal, direto com o Victor. Sem depósito adiantado.</p>
+  </div>
+
+  <figure class="folha">
+    <img src="img/folha.webp" width="1024" height="1380" alt="" fetchpriority="high">
+    <figcaption>Exemplo de simulação, valores arredondados</figcaption>
+    <div class="folha-papel">
+      <table>
+        <thead><tr><td></td><th scope="col">Hoje</th><th scope="col">Depois</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Parcela na folha</th><td>R$&nbsp;350</td><td>R$&nbsp;350</td></tr>
+          <tr><th scope="row">Juros ao mês</th><td>2,49%</td><td>1,79%</td></tr>
+          <tr><th scope="row">Parcelas a pagar</th><td>96</td><td>120</td></tr>
+        </tbody>
+      </table>
+      <p class="folha-volta">Volta pra você, na conta, aproximadamente</p>
+      <p class="folha-valor">R$&nbsp;3.900
+        <svg class="risco" viewBox="-14 -14 790 84" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 16C202 -12 502 -16 760 0C542 6 322 24 170 54C332 42 472 42 602 54"/></svg>
+      </p>
+      <p class="folha-nota">A conta do seu caso sai da consulta da sua margem.</p>
+    </div>
   </figure>
 </section>
 
-<!-- ── 2 · PRA QUEM ─────────────────────────────────────── -->
-<section class="secao">
-  <h2>Atendo servidores públicos de São Paulo</h2>
-  <ul class="convenios">
-    <li><strong>Prefeitura de São Paulo</strong><span>ativos e aposentados</span></li>
-    <li><strong>IPREM</strong><span>aposentados e pensionistas da Prefeitura</span></li>
-    <li><strong>PMESP</strong><span>Polícia Militar do Estado de SP</span></li>
-  </ul>
-  <p class="honestidade">Não atendo INSS. Trabalho só com os convênios que conheço a fundo: é assim que garanto número certo.</p>
+<!-- 2 · pra quem, e o que eu faço em cada um -->
+<section class="claro">
+  <div class="caixa atendo">
+    <h2>Atendo servidores públicos de São&nbsp;Paulo</h2>
+    <table class="convenios" role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col"><span class="so-leitor">Órgão</span></th>
+          <th role="columnheader" scope="col">Portabilidade</th>
+          <th role="columnheader" scope="col">Empréstimo <br>novo</th>
+          <th role="columnheader" scope="col">Dívida do cartão consignado</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th role="rowheader" scope="row"><strong>Prefeitura de São Paulo</strong><span>ativos e aposentados</span></th>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Portabilidade</span></td>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Empréstimo novo</span></td>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Dívida do cartão consignado</span></td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row"><strong>IPREM</strong><span>aposentados e pensionistas da Prefeitura</span></th>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Portabilidade</span></td>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Empréstimo novo</span></td>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Dívida do cartão consignado</span></td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row"><strong>PMESP</strong><span>Polícia Militar do Estado de SP</span></th>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Portabilidade</span></td>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Empréstimo novo</span></td>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Dívida do cartão consignado</span></td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row"><strong>Governo do Estado de SP</strong><span>servidores do Estado</span></th>
+          <td role="cell" class="nao"><svg aria-hidden="true"><use href="#i-nao"/></svg><span>Sem portabilidade</span></td>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Empréstimo novo</span></td>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Dívida do cartão consignado</span></td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row"><strong>SPPREV</strong><span>aposentados e pensionistas do Estado</span></th>
+          <td role="cell" class="nao"><svg aria-hidden="true"><use href="#i-nao"/></svg><span>Sem portabilidade</span></td>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Empréstimo novo</span></td>
+          <td role="cell"><svg aria-hidden="true"><use href="#i-sim"/></svg><span>Dívida do cartão consignado</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="fecho">No cartão consignado, o que eu faço é a compra da dívida. Não atendo INSS. Trabalho só com os convênios que conheço a fundo.</p>
+  </div>
 </section>
 
-<!-- ── 3 · COMO FUNCIONA ────────────────────────────────── -->
-<section class="secao">
-  <h2>Do primeiro oi ao dinheiro na conta</h2>
-  <ol class="passos">
-    <li>
-      <span class="passo-num" aria-hidden="true">1</span>
-      <div>
+<!-- 3 · vale a pena? de um lado o que compensa, do outro o que não -->
+<section class="claro vale" id="vale-a-pena">
+  <div class="caixa">
+    <h2>Vale a pena pra você?</h2>
+    <div class="lados">
+      <div class="lado compensa">
+        <h3>Costuma compensar</h3>
+        <ul>
+          <li><strong>Seu consignado foi feito com juros mais altos que os de hoje.</strong> Eu confiro a taxa do seu contrato.</li>
+          <li><strong>Você tem mais de um empréstimo na folha.</strong> Olho um por um e te mostro quanto cada um devolve.</li>
+          <li><strong>Quer um dinheiro na conta sem aumentar o desconto do mês.</strong> A parcela continua a mesma.</li>
+        </ul>
+      </div>
+      <div class="lado nao-compensa">
+        <h3>Costuma não compensar</h3>
+        <ul>
+          <li><strong>Contrato muito novo.</strong> Alguns bancos só liberam depois de um mínimo de parcelas pagas. Eu te digo a partir de quando dá.</li>
+          <li><strong>Saldo pequeno demais.</strong> Abaixo de um valor mínimo, o banco não aceita a operação.</li>
+          <li><strong>Você quer acabar de pagar logo.</strong> A portabilidade com dinheiro de volta recomeça o prazo.</li>
+          <li><strong>É dívida de cartão consignado.</strong> Cartão não entra na portabilidade; é outra operação, que eu também faço.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fecho">Na dúvida, me chama. Eu olho o seu contrato e te digo de que lado você está.</p>
+  </div>
+</section>
+
+<!-- 4 · como funciona -->
+<section class="passos" id="como-funciona">
+  <div class="caixa passos-grade">
+    <h2>Do primeiro oi ao dinheiro na conta</h2>
+    <img class="caminhao" src="img/mudanca.webp" width="1024" height="700" alt="" loading="lazy">
+    <ol>
+      <li>
         <h3>Você me chama no WhatsApp</h3>
-        <p>Sem formulário, sem cadastro. Manda um &ldquo;oi&rdquo; e me diz onde você trabalha.</p>
-      </div>
-    </li>
-    <li>
-      <span class="passo-num" aria-hidden="true">2</span>
-      <div>
+        <p>Sem cadastro, sem compromisso. Manda um &ldquo;oi&rdquo; e me diz onde você trabalha.</p>
+      </li>
+      <li>
         <h3>Eu consulto sua margem real</h3>
-        <p>Com sua autorização, olho seus contratos no Portal do Consignado e te mostro <strong>o número exato</strong>: quanto o juro cai e quanto sobra pra você.</p>
-      </div>
-    </li>
-    <li>
-      <span class="passo-num" aria-hidden="true">3</span>
-      <div>
+        <p>Com sua autorização, olho seus contratos no Portal do Consignado e te mostro a conta do seu caso: quanto o juro cai e quanto sobra pra você. <a href="#senha">Por que eu peço a senha do portal?</a></p>
+      </li>
+      <li>
         <h3>Assinatura digital e pronto</h3>
         <p>Você assina pelo celular. O banco novo quita o antigo e o valor liberado cai na sua conta. Sua parcela na folha continua a mesma.</p>
-      </div>
-    </li>
-  </ol>
+      </li>
+    </ol>
+  </div>
 </section>
 
-<!-- ── 4 · DIFERENCIAL ──────────────────────────────────── -->
-<section class="secao diferencial">
-  <h2>Número redondo é promessa.<br>Eu trabalho com número exato.</h2>
-  <p>Antes de qualquer proposta, eu consulto sua margem e seus contratos de verdade: taxa, saldo e parcela reais, não estimativa de calculadora. Se a portabilidade não valer a pena pra você, eu falo. É por isso que servidor indica servidor.</p>
-  <ul class="garantias">
-    <li>Proposta só depois de consultar seus dados reais</li>
-    <li>Você vê a conta inteira antes de decidir</li>
-    <li>Se não compensar, eu te digo, sem empurrar operação</li>
-  </ul>
+<!-- 5 · o jeito de trabalhar -->
+<section class="exato">
+  <div class="caixa exato-grade">
+    <div>
+      <h2>Antes de falar em valor, eu olho o seu contrato.</h2>
+      <p>Consulto sua margem e seus contratos de verdade: taxa, saldo e parcela reais, não estimativa de calculadora. Você vê a conta inteira antes de decidir, e o valor final fecha quando o seu banco informa o saldo.</p>
+      <p>Se a portabilidade não valer a pena pra você, eu falo, sem empurrar operação. É por isso que servidor indica servidor.</p>
+    </div>
+    <img src="img/lupa.webp" width="1024" height="1024" alt="" loading="lazy">
+  </div>
 </section>
 
-<!-- ── 5 · CTA FINAL ────────────────────────────────────── -->
-<section class="secao cta-final">
-  <h2>Quer saber quanto sobra pra você?</h2>
-  <p>A simulação é gratuita e sem compromisso. Me chama:</p>
-  <a class="btn-zap" id="cta-final" href="https://wa.me/5511966309389?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20quanto%20sobra%20pra%20mim%20na%20portabilidade." target="_blank" rel="noopener">
-    <svg class="icone-zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8.5 8.5 0 1 0 3.9 16.1L20.5 20l-1-4.5A8.5 8.5 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.4" cy="11.5" r="1.15" fill="currentColor"/><circle cx="12" cy="11.5" r="1.15" fill="currentColor"/><circle cx="15.6" cy="11.5" r="1.15" fill="currentColor"/></svg>
-    Falar com o Victor no WhatsApp
-  </a>
+<!-- 6 · dúvidas -->
+<section class="claro" id="duvidas">
+  <div class="caixa duvidas-grade">
+    <h2>O que todo servidor me pergunta</h2>
+    <div class="duvidas">
+      <details open>
+        <summary>A minha parcela muda?</summary>
+        <p>Não. O desconto na sua folha continua no mesmo valor. O que muda são os juros, que caem, e o prazo, que recomeça em até 120 meses.</p>
+      </details>
+      <details id="senha">
+        <summary>Por que você pede a senha do Portal do Consignado?</summary>
+        <p>Porque é lá que estão os seus contratos de verdade: taxa, saldo e parcelas. Com a senha eu consulto a sua margem e deixo registrada no portal a autorização para o banco novo, exigida em toda portabilidade. Eu só peço a senha na nossa conversa no WhatsApp, nunca por este site, e você pode trocá-la quando quiser. Não é a senha do seu banco: essa eu nunca peço.</p>
+      </details>
+      <details>
+        <summary>Quanto custa?</summary>
+        <p>Pelo meu serviço, nada. A simulação é gratuita, e quem remunera o correspondente é o banco. Você segue pagando só a parcela do contrato.</p>
+      </details>
+      <details>
+        <summary>Preciso ir ao banco?</summary>
+        <p>Não. Você me manda as fotos dos documentos pelo WhatsApp (eu te digo quais) e assina pelo celular. Em alguns casos eu te peço uma ligação rápida ou uma autorização no aplicativo, e te explico como fazer.</p>
+      </details>
+      <details>
+        <summary>Em quanto tempo o dinheiro cai?</summary>
+        <p>Depende do banco onde o seu contrato está hoje: ele tem um prazo para informar o saldo ao banco novo. Quando eu envio a proposta, te passo a previsão do seu caso e te aviso a cada etapa.</p>
+      </details>
+      <details>
+        <summary>Sou do Governo do Estado ou da SPPREV. Dá pra fazer?</summary>
+        <p>Dá. Só não é portabilidade: nesses dois eu faço empréstimo novo e compra da dívida do cartão consignado. Me chama que eu consulto a sua margem e te mostro o que compensa.</p>
+      </details>
+      <details>
+        <summary>E INSS, você atende?</summary>
+        <p>Não. Atendo só servidor público de São Paulo: Prefeitura, IPREM, PMESP, Governo do Estado e SPPREV.</p>
+      </details>
+    </div>
+    <aside class="golpe">
+      <img src="img/golpe.webp" width="1024" height="1024" alt="" loading="lazy">
+      <p><strong>Não existe taxa nem depósito adiantado.</strong> Se alguém pedir isso em meu nome, é golpe.</p>
+    </aside>
+  </div>
 </section>
 
-<!-- ── 6 · RODAPÉ ───────────────────────────────────────── -->
+<!-- 7 · chamada final -->
+<section class="final" id="final">
+  <div class="caixa final-grade">
+    <h2>Quer saber quanto sobra pra&nbsp;você?
+      <svg class="risco" viewBox="-14 -14 790 84" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 16C202 -12 502 -16 760 0C542 6 322 24 170 54C332 42 472 42 602 54"/></svg>
+    </h2>
+    <div>
+      <p>A simulação é gratuita e sem compromisso. Me chama:</p>
+      <p class="telefone"><a id="telefone-final" href="https://wa.me/5511966309389?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20quanto%20sobra%20pra%20mim%20na%20portabilidade." target="_blank" rel="noopener" aria-label="WhatsApp (11) 96630-9389">(11)&nbsp;96630-9389</a></p>
+      <a class="btn-zap" id="cta-final" href="https://wa.me/5511966309389?text=Ol%C3%A1!%20Vi%20o%20site%20e%20quero%20saber%20quanto%20sobra%20pra%20mim%20na%20portabilidade." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-zap"/></svg>
+        Falar com o Victor no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
 <footer class="rodape">
-  <p>Correspondente bancário autorizado, nos termos da Resolução CMN nº&nbsp;4.935/2021.</p>
-  <p>Valores apresentados nas simulações são estimados; a operação está sujeita a análise e aprovação da instituição financeira.</p>
-  <p>Este site não solicita senha, código ou pagamento antecipado. Atendimento exclusivamente pelo WhatsApp oficial.</p>
+  <div class="caixa">
+    <p class="marca">Victor<span class="marca-ponto">.</span>Consignado</p>
+    <div class="rodape-texto">
+      <p>Correspondente bancário autorizado, nos termos da Resolução CMN nº&nbsp;4.935/2021.</p>
+      <p>Valores apresentados nas simulações são estimados; a operação está sujeita a análise e aprovação da instituição financeira.</p>
+      <p>Este site não solicita senha, código ou pagamento antecipado. Atendimento exclusivamente pelo WhatsApp oficial.</p>
+    </div>
+  </div>
 </footer>
 
-</div>
-
-<!-- botão flutuante -->
-<a class="zap-flutuante" id="zap-flutuante" href="https://wa.me/5511966309389?text=Ol%C3%A1!%20Vim%20pelo%20site,%20quero%20simular%20meu%20consignado." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8.5 8.5 0 1 0 3.9 16.1L20.5 20l-1-4.5A8.5 8.5 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.4" cy="11.5" r="1.15" fill="currentColor"/><circle cx="12" cy="11.5" r="1.15" fill="currentColor"/><circle cx="15.6" cy="11.5" r="1.15" fill="currentColor"/></svg>
+<a class="btn-zap flutuante" id="zap-flutuante" href="https://wa.me/5511966309389?text=Ol%C3%A1!%20Vim%20pelo%20site,%20quero%20simular%20meu%20consignado." target="_blank" rel="noopener">
+  <svg aria-hidden="true"><use href="#i-zap"/></svg>
+  Simular no WhatsApp
 </a>
 
 <script src="script.js" defer></script>
