@@ -70,7 +70,7 @@ p, li { text-wrap: pretty; }
 /* ── topo ── */
 .topo { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: .85rem; }
 .marca { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.01em; }
-.marca-ponto { color: var(--agua); }
+.logo { display: block; width: auto; height: 2.1rem; flex: none; margin-block: -.2rem -.17rem; }
 .topo-nav { display: none; gap: .5rem; }
 .topo-nav a { padding: .65rem .8rem; text-decoration: none; font-size: 1.05rem; transition: background-color .18s ease; }
 .topo-nav a:hover { background: rgb(101 15 53 / .09); }
